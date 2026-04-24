@@ -1,0 +1,6 @@
+package com.customerapi.dao;
+
+@Entity
+public class Customer {
+
+}

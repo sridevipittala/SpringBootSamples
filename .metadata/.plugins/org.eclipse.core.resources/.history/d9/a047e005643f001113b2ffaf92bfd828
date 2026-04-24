@@ -1,0 +1,23 @@
+package com.customerapi.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.customerapi.dto.CustomerDTO;
+import com.customerapi.service.CustomerService;
+
+@RestController
+public class CustomerController {
+	
+	@Autowired
+	private CustomerService customerService;
+	
+	@PostMapping("/addCustomer")
+	public CustomerDTO addCustomer(@RequestBody CustomerDTO customerDTO) {
+		return customerService.addCustomer(customerDTO);		 		
+	}
+	
+
+}

@@ -1,0 +1,8 @@
+package com.customerapi.dao;
+
+import jakarta.persistence.Entity;
+
+@Entity
+public class Customer {
+
+}

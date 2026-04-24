@@ -1,0 +1,14 @@
+spring.application.name=CustomerInfo
+
+
+
+server.port=7777
+
+spring.datasource.url=root@localhost:3306/CustomerApiDB
+spring.datasource.username=root
+spring.datasource.password=	SaiSaranya@1
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+

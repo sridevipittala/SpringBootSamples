@@ -1,0 +1,5 @@
+package com.customerapi.repository;
+
+public class CustomerRepo {
+
+}

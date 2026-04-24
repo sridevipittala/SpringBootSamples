@@ -1,0 +1,5 @@
+package com.customerapi.dao;
+
+public class Customer {
+
+}

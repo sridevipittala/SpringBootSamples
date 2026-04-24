@@ -1,0 +1,5 @@
+package com.customerapi.dto;
+
+public class CustomerDTO {
+
+}
