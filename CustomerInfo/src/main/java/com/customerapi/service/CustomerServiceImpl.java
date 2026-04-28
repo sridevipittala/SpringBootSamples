@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.customerapi.customermapper.CustomerMapper;
 import com.customerapi.dao.Customer;
 import com.customerapi.dto.CustomerDTO;
+import com.customerapi.exceptions.AppCustomException;
 import com.customerapi.repository.CustomerRepo;
 
 @Service
@@ -20,7 +21,7 @@ public class CustomerServiceImpl implements CustomerService {
 	@Override
 	public CustomerDTO searchById(Long id) {
 		Customer customer = customerRepo.findById(id)
-				.orElseThrow(() -> new RuntimeException("Customer with this id" + id + " is not found"));
+				.orElseThrow(() -> new AppCustomException("Customer with this id" + id + " is not found"));
 
 		return CustomerMapper.mapToDTO(customer);
 	}
@@ -44,7 +45,7 @@ public class CustomerServiceImpl implements CustomerService {
 	@Override
 	public CustomerDTO updateCustomer(Long id, CustomerDTO customerDTO) {
 		Customer customer = customerRepo.findById(id)
-				.orElseThrow(() -> new RuntimeException("Customer with this id" + id + " is not found"));
+				.orElseThrow(() -> new AppCustomException("Customer with this id" + id + " is not found"));
 
 		customer.setId(customerDTO.getId());
 		customer.setName(customerDTO.getName());

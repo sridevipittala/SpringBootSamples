@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.customerapi.dto.CustomerDTO;
 import com.customerapi.service.CustomerService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class CustomerController {
 	
@@ -21,7 +23,7 @@ public class CustomerController {
 	private CustomerService customerService;
 	
 	@PostMapping("/addCustomer")
-	public CustomerDTO addCustomer(@RequestBody CustomerDTO customerDTO) {
+	public CustomerDTO addCustomer(@Valid @RequestBody CustomerDTO customerDTO) {
 		return customerService.addCustomer(customerDTO);		 		
 	}
 	
@@ -36,7 +38,7 @@ public class CustomerController {
 	}
 	
 	@PutMapping("/{id}")
-	public CustomerDTO customersInfoUpdateById(@PathVariable Long id,@RequestBody CustomerDTO customerDTO) {
+	public CustomerDTO customersInfoUpdateById(@PathVariable Long id,@Valid @RequestBody CustomerDTO customerDTO) {
 		return customerService.updateCustomer(id, customerDTO);
 	}
 	
